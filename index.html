@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WORKPRO Brand Strategy Report — Repositioning & Price Adjustment</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0a0a;
+    --bg-card: #111111;
+    --bg-card2: #161616;
+    --bg-sidebar: #0d0d0d;
+    --orange: #FF6B00;
+    --orange-dim: #cc5500;
+    --orange-glow: rgba(255,107,0,0.15);
+    --orange-glow2: rgba(255,107,0,0.06);
+    --text-primary: #f0ece4;
+    --text-secondary: #9a9590;
+    --text-muted: #555;
+    --border: #222;
+    --accent-yellow: #f5c518;
+    --accent-red: #e53935;
+    --accent-green: #43a047;
+    --accent-blue: #1e88e5;
+    --accent-purple: #9c27b0;
+    --sidebar-w: 270px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:9999; opacity:.4;
+  }
+
+  /* ─── SIDEBAR ─── */
+  #sidebar {
+    position: fixed; left:0; top:0; bottom:0;
+    width: var(--sidebar-w);
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    z-index: 100; overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: #333 transparent;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  #sidebar::-webkit-scrollbar { width:4px; }
+  #sidebar::-webkit-scrollbar-thumb { background:#2a2a2a; border-radius:2px; }
+  .sidebar-brand {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink:0;
+  }
+  .sidebar-brand .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; letter-spacing: 3px;
+    color: var(--orange); display: block; line-height:1;
+  }
+  .sidebar-brand .logo-sub {
+    font-size:10px; color: var(--text-muted);
+    letter-spacing:2px; text-transform: uppercase;
+    margin-top:4px; font-family: 'IBM Plex Mono', monospace;
+  }
+  .sidebar-section-label {
+    padding: 16px 20px 6px;
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace; flex-shrink:0;
+  }
+  .nav-item {
+    display: block; padding: 9px 20px;
+    font-size: 13px; color: var(--text-secondary);
+    text-decoration: none; cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all 0.2s; line-height:1.4; flex-shrink:0;
+  }
+  .nav-item:hover { color: var(--text-primary); background: var(--orange-glow2); }
+  .nav-item.active { color: var(--orange); border-left-color: var(--orange); background: var(--orange-glow2); }
+  .nav-item .nav-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size:10px; color: var(--text-muted); margin-right: 6px;
+  }
+  .nav-item.active .nav-num { color: var(--orange); }
+
+  /* ─── MAIN ─── */
+  #main {
+    margin-left: var(--sidebar-w);
+    min-height: 100vh; padding: 0 0 80px;
+    transition: margin-left 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ─── SCROLL BAR ─── */
+  #scroll-indicator { position:fixed; top:0; left:var(--sidebar-w); right:0; height:3px; background: #111; z-index:200; }
+  #scroll-bar { height:100%; background: linear-gradient(90deg, var(--orange), #ff9500); width:0%; transition: width 0.1s; }
+
+  /* ─── SIDEBAR TOGGLE ─── */
+  #sidebar-toggle {
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    width: 36px; height: 36px; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 4px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  #sidebar-toggle:hover { border-color: var(--orange); background: var(--orange-glow2); }
+  #sidebar-toggle span { display: block; width: 16px; height: 2px; background: var(--text-secondary); border-radius: 2px; transition: all 0.25s; transform-origin: center; }
+  #sidebar-toggle:hover span { background: var(--orange); }
+  body.sidebar-collapsed #sidebar { transform: translateX(-100%); }
+  body.sidebar-collapsed #main { margin-left: 0; }
+  body.sidebar-collapsed #sidebar-toggle { border-color: rgba(255,107,0,0.4); }
+  body.sidebar-collapsed #sidebar-toggle span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+  body.sidebar-collapsed #sidebar-toggle span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  body.sidebar-collapsed #sidebar-toggle span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+  /* ─── HERO ─── */
+  #hero {
+    padding: 80px 60px 70px;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow:hidden;
+    background: linear-gradient(135deg, #0a0a0a 50%, #130500 100%);
+  }
+  #hero::before {
+    content:''; position:absolute; top:-120px; right:-80px;
+    width:600px; height:600px;
+    background: radial-gradient(circle, rgba(255,107,0,0.07) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  #hero::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:1px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+  }
+  .hero-tag {
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    letter-spacing:3px; text-transform:uppercase; color: var(--orange);
+    background: rgba(255,107,0,0.1); border: 1px solid rgba(255,107,0,0.3);
+    display:inline-block; padding: 4px 12px; border-radius: 2px; margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family:'Bebas Neue', sans-serif; font-size: 68px;
+    letter-spacing: 3px; line-height: 0.93;
+    color: var(--text-primary); margin-bottom: 16px;
+  }
+  .hero-title span { color: var(--orange); }
+  .hero-subtitle {
+    font-size: 15px; color: var(--text-secondary);
+    max-width: 580px; line-height: 1.7; margin-bottom: 36px;
+  }
+  .hero-stats { display: flex; gap: 40px; flex-wrap: wrap; }
+  .stat-item { display:flex; flex-direction:column; }
+  .stat-num { font-family:'Bebas Neue', sans-serif; font-size:36px; color: var(--orange); line-height:1; }
+  .stat-label { font-size:11px; color: var(--text-muted); letter-spacing:1px; text-transform:uppercase; font-family:'IBM Plex Mono', monospace; }
+
+  /* ─── SECTION ─── */
+  .section { padding: 60px 60px 40px; border-bottom: 1px solid var(--border); }
+  .section-header { display:flex; align-items:flex-start; gap:16px; margin-bottom: 36px; }
+  .section-num { font-family:'Bebas Neue', sans-serif; font-size:56px; color: var(--orange); line-height:1; opacity:0.3; min-width:48px; }
+  .section-title-group { flex:1; }
+  .section-tag { font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color: var(--orange); margin-bottom:4px; }
+  .section-title { font-family:'Bebas Neue', sans-serif; font-size:38px; letter-spacing:2px; color: var(--text-primary); line-height:1; }
+  .section-desc { font-size:14px; color: var(--text-secondary); margin-top:6px; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 24px;
+    opacity:0; transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s, border-color 0.2s;
+  }
+  .card.visible { opacity:1; transform:translateY(0); }
+  .card:hover { border-color: rgba(255,107,0,0.3); }
+  .card-icon { font-size:22px; margin-bottom:10px; }
+  .card-title { font-size:15px; font-weight:600; color: var(--text-primary); margin-bottom:8px; }
+  .card-body { font-size:13px; color: var(--text-secondary); line-height:1.7; }
+
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:14px; }
+
+  /* ─── POSITION COMPARISON ─── */
+  .position-compare {
+    display:grid; grid-template-columns:1fr auto 1fr; gap:0;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius:6px;
+    overflow:hidden; margin-bottom:20px;
+  }
+  .pos-side {
+    padding: 28px 24px;
+  }
+  .pos-old { border-right: 1px solid var(--border); }
+  .pos-new { background: rgba(255,107,0,0.04); }
+  .pos-arrow {
+    display:flex; align-items:center; justify-content:center;
+    padding: 0 20px;
+    background: rgba(255,107,0,0.06);
+    border-left:1px solid var(--border); border-right:1px solid var(--border);
+  }
+  .pos-arrow-icon { font-size:28px; color:var(--orange); }
+  .pos-label {
+    font-family:'IBM Plex Mono', monospace; font-size:10px;
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;
+  }
+  .pos-label.old { color:#555; }
+  .pos-label.new { color:var(--orange); }
+  .pos-headline { font-family:'Bebas Neue', sans-serif; font-size:22px; letter-spacing:1px; color:var(--text-primary); margin-bottom:10px; line-height:1.2; }
+  .pos-desc { font-size:13px; color:var(--text-secondary); line-height:1.6; }
+  .pos-badge {
+    display:inline-block; margin-top:12px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    padding: 3px 10px; border-radius:2px;
+  }
+  .badge-red { background:rgba(229,57,53,0.12); color:#ef9a9a; border:1px solid rgba(229,57,53,0.2); }
+  .badge-green { background:rgba(67,160,71,0.12); color:#81c784; border:1px solid rgba(67,160,71,0.2); }
+  .badge-orange { background:rgba(255,107,0,0.1); color:var(--orange); border:1px solid rgba(255,107,0,0.25); }
+  .badge-blue { background:rgba(30,136,229,0.1); color:#64b5f6; border:1px solid rgba(30,136,229,0.2); }
+  .badge-yellow { background:rgba(245,197,24,0.1); color:#f5c518; border:1px solid rgba(245,197,24,0.2); }
+
+  /* ─── CONCERN CARDS ─── */
+  .concern-card {
+    background: var(--bg-card); border:1px solid var(--border);
+    border-radius:4px; padding:22px; margin-bottom:12px;
+    display:grid; grid-template-columns:1fr 1fr; gap:20px;
+    opacity:0; transform: translateY(16px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .concern-card.visible { opacity:1; transform:translateY(0); }
+  .concern-q { border-right:1px solid var(--border); padding-right:20px; }
+  .concern-a {}
+  .concern-label {
+    font-family:'IBM Plex Mono', monospace; font-size:10px;
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:8px;
+  }
+  .concern-label.q { color:#e57373; }
+  .concern-label.a { color:#81c784; }
+  .concern-text { font-size:13px; color:var(--text-secondary); line-height:1.7; }
+
+  /* ─── PILLAR TABS ─── */
+  .pillar-tabs { display:flex; gap:8px; margin-bottom:24px; }
+  .pillar-tab {
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    padding:7px 16px; background:var(--bg-card);
+    border:1px solid var(--border); color:var(--text-muted);
+    border-radius:2px; cursor:pointer; letter-spacing:1px;
+    text-transform:uppercase; transition:all 0.2s;
+  }
+  .pillar-tab:hover { color:var(--text-primary); border-color:#444; }
+  .pillar-tab.active { background:var(--orange); color:#000; border-color:var(--orange); font-weight:600; }
+  .pillar-panel { display:none; }
+  .pillar-panel.active { display:block; }
+
+  /* ─── ACTIVITY ITEM ─── */
+  .activity-block {
+    background: var(--bg-card); border:1px solid var(--border);
+    border-radius:4px; padding:22px; margin-bottom:12px;
+    opacity:0; transform:translateY(16px);
+    transition:opacity 0.5s, transform 0.5s;
+  }
+  .activity-block.visible { opacity:1; transform:translateY(0); }
+  .activity-header {
+    display:flex; align-items:flex-start; gap:12px; margin-bottom:14px;
+  }
+  .activity-num {
+    font-family:'Bebas Neue', sans-serif; font-size:32px;
+    color:var(--orange); opacity:0.4; line-height:1; min-width:36px;
+  }
+  .activity-title { font-size:15px; font-weight:600; color:var(--text-primary); margin-bottom:3px; }
+  .activity-sub { font-size:12px; color:var(--text-muted); font-family:'IBM Plex Mono', monospace; letter-spacing:1px; }
+  .activity-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .activity-field { }
+  .activity-field-label {
+    font-family:'IBM Plex Mono', monospace; font-size:9px;
+    letter-spacing:2px; text-transform:uppercase;
+    color:var(--orange); margin-bottom:5px;
+  }
+  .activity-field-text { font-size:12px; color:var(--text-secondary); line-height:1.6; }
+  .tag-list { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+  .tag {
+    font-family:'IBM Plex Mono', monospace; font-size:10px;
+    background:#1a1a1a; border:1px solid #2a2a2a;
+    color:var(--text-muted); padding:2px 8px; border-radius:2px;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline-table {
+    width:100%; border-collapse:collapse; font-size:13px;
+  }
+  .timeline-table th {
+    font-family:'IBM Plex Mono', monospace; font-size:10px;
+    letter-spacing:2px; text-transform:uppercase;
+    color:var(--orange); background:var(--bg-card);
+    border:1px solid var(--border); padding:12px 14px;
+    text-align:left;
+  }
+  .timeline-table td {
+    border:1px solid var(--border); padding:12px 14px;
+    color:var(--text-secondary); vertical-align:top; line-height:1.6;
+  }
+  .timeline-table tr:hover td { background:rgba(255,107,0,0.02); }
+  .timeline-phase {
+    font-family:'Bebas Neue', sans-serif; font-size:20px;
+    color:var(--orange); letter-spacing:1px; display:block; margin-bottom:4px;
+  }
+  .timeline-phase-sub { font-size:12px; color:var(--text-muted); font-family:'IBM Plex Mono', monospace; }
+  .tl-dot {
+    display:inline-block; width:6px; height:6px; border-radius:50%;
+    background:var(--orange); margin-right:6px; margin-bottom:1px; vertical-align:middle;
+  }
+  .tl-item { display:flex; align-items:flex-start; gap:6px; margin-bottom:5px; }
+  .tl-item-dot { width:5px; height:5px; border-radius:50%; background:var(--orange); flex-shrink:0; margin-top:7px; }
+
+  /* ─── BUDGET ─── */
+  .budget-bar-wrap {
+    background:var(--bg-card); border:1px solid var(--border);
+    border-radius:4px; padding:28px; margin-bottom:16px;
+  }
+  .budget-item { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .budget-label { font-size:13px; color:var(--text-secondary); min-width:240px; }
+  .budget-bar-bg { flex:1; height:10px; background:#1a1a1a; border-radius:5px; overflow:hidden; }
+  .budget-bar { height:100%; border-radius:5px; width:0; transition:width 1.2s cubic-bezier(0.4,0,0.2,1); }
+  .budget-pct { font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--orange); min-width:38px; }
+
+  /* ─── NARRATIVE ─── */
+  .narrative-card {
+    background:var(--bg-card); border:1px solid var(--border);
+    border-radius:4px; padding:24px; margin-bottom:14px;
+    opacity:0; transform:translateY(16px);
+    transition:opacity 0.5s, transform 0.5s;
+    position:relative; overflow:hidden;
+  }
+  .narrative-card.visible { opacity:1; transform:translateY(0); }
+  .narrative-card::before {
+    content:''; position:absolute; top:0; left:0; bottom:0; width:3px;
+    background:var(--orange);
+  }
+  .narrative-heading {
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    letter-spacing:2px; text-transform:uppercase;
+    color:var(--orange); margin-bottom:12px;
+  }
+  .narrative-script {
+    font-size:14px; color:var(--text-primary);
+    line-height:1.8; font-style:italic; padding-left:16px;
+    border-left:none; /* handled by ::before */
+  }
+  .narrative-note {
+    font-size:12px; color:var(--text-muted);
+    margin-top:10px; padding-top:10px; border-top:1px solid var(--border);
+    font-style:normal;
+  }
+
+  /* ─── KPI TABLE ─── */
+  .kpi-row {
+    display:grid; grid-template-columns:200px 1fr 1fr 1fr;
+    gap:0; border-bottom:1px solid var(--border);
+    opacity:0; transform:translateY(10px);
+    transition:opacity 0.5s, transform 0.5s;
+  }
+  .kpi-row.visible { opacity:1; transform:translateY(0); }
+  .kpi-row:hover { background:rgba(255,107,0,0.02); }
+  .kpi-cell {
+    padding:12px 16px; font-size:13px; color:var(--text-secondary);
+    border-right:1px solid var(--border);
+  }
+  .kpi-cell:last-child { border-right:none; }
+  .kpi-cell.head {
+    font-family:'IBM Plex Mono', monospace; font-size:10px;
+    letter-spacing:1.5px; text-transform:uppercase; color:var(--orange);
+    background:var(--bg-card);
+  }
+  .kpi-cell.cat {
+    font-weight:600; color:var(--text-primary); font-size:13px;
+  }
+
+  /* ─── VALUE PROP ─── */
+  .vp-grid {
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;
+    margin-bottom:24px;
+  }
+  .vp-card {
+    background:var(--bg-card); border:1px solid var(--border);
+    border-radius:4px; padding:22px;
+    position:relative; overflow:hidden;
+    opacity:0; transform:translateY(20px);
+    transition:opacity 0.5s, transform 0.5s;
+  }
+  .vp-card.visible { opacity:1; transform:translateY(0); }
+  .vp-card::after {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:var(--orange); transform:scaleX(0);
+    transform-origin:left; transition:transform 0.3s;
+  }
+  .vp-card:hover::after { transform:scaleX(1); }
+  .vp-big {
+    font-family:'Bebas Neue', sans-serif; font-size:40px;
+    color:var(--orange); opacity:0.2; line-height:1;
+    position:absolute; top:8px; right:12px;
+  }
+  .vp-title { font-size:15px; font-weight:600; color:var(--text-primary); margin-bottom:6px; }
+  .vp-desc { font-size:13px; color:var(--text-secondary); line-height:1.6; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width:1100px) {
+    .grid-3, .vp-grid { grid-template-columns:1fr 1fr; }
+    .activity-grid { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:900px) {
+    :root { --sidebar-w: 0px; }
+    #sidebar { display:none; }
+    #main { margin-left:0; }
+    .section { padding:40px 24px; }
+    #hero { padding:50px 24px; }
+    .hero-title { font-size:46px; }
+    .grid-2, .grid-3, .grid-4, .vp-grid { grid-template-columns:1fr; }
+    .concern-card { grid-template-columns:1fr; }
+    .concern-q { border-right:none; border-bottom:1px solid var(--border); padding-right:0; padding-bottom:16px; }
+    .kpi-row { grid-template-columns:1fr 1fr; }
+    .position-compare { grid-template-columns:1fr; }
+    .pos-arrow { display:none; }
+    .pos-old { border-right:none; border-bottom:1px solid var(--border); }
+    .timeline-table { display:block; overflow-x:auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sidebar Toggle -->
+<button id="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Sidebar">
+  <span></span><span></span><span></span>
+</button>
+<div id="scroll-indicator"><div id="scroll-bar"></div></div>
+
+<!-- ─── SIDEBAR ─── -->
+<nav id="sidebar">
+  <div class="sidebar-brand">
+    <span class="logo-text">WORKPRO</span>
+    <span class="logo-sub">Brand Strategy Report</span>
+  </div>
+  <span class="sidebar-section-label">Overview</span>
+  <a class="nav-item active" href="#hero"><span class="nav-num">00</span>Hero</a>
+  <a class="nav-item" href="#sec-exec"><span class="nav-num">A</span>Executive Summary</a>
+  <span class="sidebar-section-label">Strategy</span>
+  <a class="nav-item" href="#sec-reposition"><span class="nav-num">B</span>Repositioning Strategy</a>
+  <a class="nav-item" href="#sec-vp"><span class="nav-num">C</span>Value Proposition</a>
+  <a class="nav-item" href="#sec-concern"><span class="nav-num">D</span>Dealer Concerns & Answers</a>
+  <span class="sidebar-section-label">Marketing Plan</span>
+  <a class="nav-item" href="#sec-offline"><span class="nav-num">E1</span>Offline Marketing</a>
+  <a class="nav-item" href="#sec-pc"><span class="nav-num">E2</span>PG / PC Strategy</a>
+  <a class="nav-item" href="#sec-online"><span class="nav-num">E3</span>Online Marketing</a>
+  <span class="sidebar-section-label">Execution</span>
+  <a class="nav-item" href="#sec-timeline"><span class="nav-num">F</span>6–12 Month Timeline</a>
+  <a class="nav-item" href="#sec-kpi"><span class="nav-num">G</span>KPI Framework</a>
+  <a class="nav-item" href="#sec-budget"><span class="nav-num">H</span>Budget Allocation</a>
+  <a class="nav-item" href="#sec-narrative"><span class="nav-num">★</span>Sales Narrative</a>
+</nav>
+
+<!-- ─── MAIN ─── -->
+<div id="main">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">Brand Strategy Report · 2026</div>
+  <div class="hero-title">WORKPRO<br><span>RE-POSITIONING</span><br>& PRICE STRATEGY</div>
+  <p class="hero-subtitle">แผนกลยุทธ์การตลาดเชิงรุกรองรับการปรับราคาและยกระดับ Brand Position ให้คู่ค้ามั่นใจและยอดขายเดินต่อได้</p>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Marketing Pillars</div></div>
+    <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Dealer Concerns Answered</div></div>
+    <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Value Propositions</div></div>
+    <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Month Roadmap</div></div>
+  </div>
+</section>
+
+<!-- SECTION A: EXECUTIVE SUMMARY -->
+<section class="section" id="sec-exec">
+  <div class="section-header">
+    <div class="section-num">A</div>
+    <div class="section-title-group">
+      <div class="section-tag">Executive Summary</div>
+      <div class="section-title">สรุปภาพรวมสำหรับผู้บริหาร</div>
+      <div class="section-desc">สถานการณ์ปัจจุบัน วัตถุประสงค์ และทิศทางการแก้ไข</div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#0f0700,#140a00); border:1px solid rgba(255,107,0,0.25); border-radius:6px; padding:36px; margin-bottom:24px; position:relative; overflow:hidden;">
+    <div style="position:absolute;top:-40px;right:-40px;width:250px;height:250px;background:radial-gradient(circle,rgba(255,107,0,0.07) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">สถานการณ์ปัจจุบัน</div>
+    <p style="font-size:15px;color:var(--text-primary);line-height:1.8;max-width:800px;">
+      WORKPRO มีคุณภาพสินค้าระดับ Premium แต่ถูกตั้งราคาในระดับกลางถึงล่างมาตลอด 3 ปี ทำให้แบรนด์ติดกับดัก "ของดีแต่ราคาถูก" ซึ่งกดทั้ง Margin และ Brand Perception ในเวลาเดียวกัน
+      การ Re-positioning ครั้งนี้ไม่ใช่แค่ขึ้นราคา แต่คือ <span style="color:var(--orange);font-weight:600;">การสร้างสมการใหม่ให้ลูกค้าและคู่ค้ารับรู้คุณค่าที่แท้จริงของแบรนด์</span>
+    </p>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:24px;">
+    <div class="card" style="border-top:2px solid var(--accent-red);">
+      <div class="card-icon">⚠️</div>
+      <div class="card-title">ปัญหาหลัก</div>
+      <div class="card-body">คุณภาพเทียบ Stanley ได้ แต่ราคาอยู่ระดับ Pumpkin ทำให้ Margin บาง และแบรนด์ถูกมองไม่ตรงมูลค่าจริง</div>
+    </div>
+    <div class="card" style="border-top:2px solid var(--orange);">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">เป้าหมาย</div>
+      <div class="card-body">วาง Position ใหม่ว่า "คุณภาพระดับ Stanley ราคาคุ้มกว่า" พร้อมแผนตลาดที่ทำให้คู่ค้าและผู้บริโภคเชื่อจริง</div>
+    </div>
+    <div class="card" style="border-top:2px solid var(--accent-green);">
+      <div class="card-icon">🚀</div>
+      <div class="card-title">ผลลัพธ์ที่คาดหวัง</div>
+      <div class="card-body">Margin สูงขึ้น, Brand Equity แข็งแกร่ง, ยอดขายเดินต่อได้แม้ราคาปรับขึ้น, คู่ค้ามั่นใจที่จะสต็อกสินค้า</div>
+    </div>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:24px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">3 เสาหลักของแผน</div>
+    <div class="grid-3">
+      <div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--orange);letter-spacing:2px;margin-bottom:6px;">OFFLINE</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">สร้างประสบการณ์ทดลองจริงในร้าน, Demo, Roadshow, Joint Campaign กับ Modern Trade เพื่อพิสูจน์คุณภาพสินค้า</div>
+      </div>
+      <div style="border-left:1px solid var(--border);border-right:1px solid var(--border);padding:0 20px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--orange);letter-spacing:2px;margin-bottom:6px;">PG / PC</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">ติดอาวุธให้พนักงานขายหน้าร้าน มี Script, Demo Kit, Key Message และ Incentive ที่ขับเน้นคุณค่าแทนราคา</div>
+      </div>
+      <div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--orange);letter-spacing:2px;margin-bottom:6px;">ONLINE</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">สร้าง Proof of Quality ผ่าน Content, KOL, Video Test, Marketplace Optimization และ SEO เพื่อดึง Demand</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION B: REPOSITIONING STRATEGY -->
+<section class="section" id="sec-reposition">
+  <div class="section-header">
+    <div class="section-num">B</div>
+    <div class="section-title-group">
+      <div class="section-tag">Brand Repositioning Strategy</div>
+      <div class="section-title">กลยุทธ์การปรับ Positioning</div>
+      <div class="section-desc">จาก "ราคาถูก" สู่ "คุณภาพสูง คุ้มค่ากว่า"</div>
+    </div>
+  </div>
+
+  <!-- Position Before/After -->
+  <div class="position-compare" style="margin-bottom:24px;opacity:0;transform:translateY(20px);transition:opacity 0.5s,transform 0.5s;" data-anim>
+    <div class="pos-side pos-old">
+      <div class="pos-label old">Position เดิม</div>
+      <div class="pos-headline">ของดีราคาปลาย — ตลาดกลาง-ล่าง</div>
+      <div class="pos-desc">คุณภาพจริงสูง แต่ราคาอยู่ระดับ Pumpkin / Total ทำให้ลูกค้าไม่รับรู้ถึงคุณค่าที่แท้จริง และแบรนด์ถูกเปรียบเทียบในกลุ่มผิด</div>
+      <div><span class="pos-badge badge-red">Margin บาง</span> <span class="pos-badge badge-red">Brand ถูกกด</span> <span class="pos-badge badge-red">ขาดทุนบางรุ่น</span></div>
+    </div>
+    <div class="pos-arrow">
+      <div class="pos-arrow-icon">⟶</div>
+    </div>
+    <div class="pos-side pos-new">
+      <div class="pos-label new">Position ใหม่</div>
+      <div class="pos-headline">Premium Value — คุณภาพเทียบ Stanley ราคาคุ้มกว่า</div>
+      <div class="pos-desc">วางตัวระหว่าง Stanley (Premium) และแบรนด์กลาง ให้ลูกค้ารู้สึกว่า "ได้ของระดับ Top แต่ไม่ต้องจ่ายราคา Top"</div>
+      <div><span class="pos-badge badge-green">Margin ดีขึ้น</span> <span class="pos-badge badge-orange">Brand Premium</span> <span class="pos-badge badge-blue">Sustainable Growth</span></div>
+    </div>
+  </div>
+
+  <!-- Perception Map -->
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:28px;margin-bottom:20px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;">Perception Map — ก่อน vs หลัง</div>
+    <div class="grid-2">
+      <div>
+        <div style="font-size:12px;color:#e57373;font-weight:600;margin-bottom:10px;">● Perception เดิม ของลูกค้า</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#e57373;">›</span>"แบรนด์นี้ราคาดี แต่ไม่รู้ว่าทนไหม"</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#e57373;">›</span>"ดูเหมือนของ OEM ทั่วไป"</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#e57373;">›</span>"ถ้าจะซื้อดีจริงก็ Stanley ดีกว่า"</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#e57373;">›</span>"เลือกเพราะราคาถูก ไม่ได้เพราะแบรนด์"</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:12px;color:#81c784;font-weight:600;margin-bottom:10px;">● Perception ใหม่ ที่ต้องการสร้าง</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#81c784;">›</span>"WORKPRO คือ Smart Buy — ไม่จำเป็นต้องจ่าย Stanley ราคา"</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#81c784;">›</span>"คุณภาพผ่านการพิสูจน์ ไม่ใช่แค่คำพูด"</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#81c784;">›</span>"สินค้าที่ช่างมืออาชีพเลือกใช้งานจริง"</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#81c784;">›</span>"ราคาคุ้มค่ากว่า Stanley 20-30% แต่ประสิทธิภาพไม่ต่างกัน"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-icon">🔬</div>
+      <div class="card-title">เหตุผลเชิงกลยุทธ์ที่ต้อง Reposition</div>
+      <div class="card-body">ตลาด Hand Tools ไทยมีช่อง "Premium-Value" ที่ยังว่างอยู่ — แบรนด์ระดับ Stanley ราคาสูงเกินสำหรับช่างทั่วไป แต่แบรนด์กลางก็ไม่ตอบโจทย์ช่างมืออาชีพ WORKPRO สามารถครอง Sweet Spot นี้ได้หากสื่อสารคุณภาพออกมาได้ถูกต้อง</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">จุดต่างที่ต้องย้ำให้ชัด</div>
+      <div class="card-body">WORKPRO ผ่านมาตรฐาน / การรับรองระดับสากล (ระบุชื่อจริง เช่น ISO, CE, GS), วัสดุคุณภาพสูง (Drop Forged, CrV Steel), การออกแบบ Ergonomic จากทีมวิศวกร — เหล่านี้ต้องสื่อสารออกมาแบบ Visual Proof ไม่ใช่แค่ตัวอักษร</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION C: VALUE PROPOSITION -->
+<section class="section" id="sec-vp">
+  <div class="section-header">
+    <div class="section-num">C</div>
+    <div class="section-title-group">
+      <div class="section-tag">Value Proposition</div>
+      <div class="section-title">6 คุณค่าหลักของ WORKPRO ใหม่</div>
+      <div class="section-desc">สิ่งที่ต้องสื่อสารออกไปทุก Touchpoint</div>
+    </div>
+  </div>
+  <div class="vp-grid">
+    <div class="vp-card"><div class="vp-big">01</div><div class="vp-title">🏆 คุณภาพพิสูจน์ได้</div><div class="vp-desc">สินค้าผ่านการทดสอบมาตรฐานสากล วัสดุ Drop-Forged CrV Steel เทียบได้กับแบรนด์ชั้นนำ ไม่ใช่แค่คำอ้าง</div></div>
+    <div class="vp-card"><div class="vp-big">02</div><div class="vp-title">💰 Smart Pricing</div><div class="vp-desc">ราคาต่ำกว่า Stanley 20–30% แต่ประสิทธิภาพงานไม่ต่างกัน ช่างมืออาชีพได้ของดีโดยไม่ต้องจ่ายราคา Premium</div></div>
+    <div class="vp-card"><div class="vp-big">03</div><div class="vp-title">🔧 ออกแบบจากงานจริง</div><div class="vp-desc">Ergonomic Design ลดความเมื่อยล้าในงานหนัก รูปทรงและน้ำหนักที่สมดุล เหมาะกับการใช้งานต่อเนื่องยาวนาน</div></div>
+    <div class="vp-card"><div class="vp-big">04</div><div class="vp-title">📦 ครอบคลุม</div><div class="vp-desc">Line ครบจาก Basic ถึง Professional ช่างหรือ DIY สามารถหาทุกอย่างที่ต้องการได้ในแบรนด์เดียว</div></div>
+    <div class="vp-card"><div class="vp-big">05</div><div class="vp-title">🤝 Support แข็งแกร่ง</div><div class="vp-desc">Warranty ชัดเจน, Service Center รองรับ, Material ทดแทนหาง่าย คู่ค้าขายได้มั่นใจ ลูกค้าซื้อได้อุ่นใจ</div></div>
+    <div class="vp-card"><div class="vp-big">06</div><div class="vp-title">📈 Brand ที่กำลังโต</div><div class="vp-desc">แบรนด์กำลัง Invest ด้าน Marketing อย่างจริงจัง คู่ค้าที่เข้ามาตอนนี้จะได้รับ Support Marketing เต็มรูปแบบ</div></div>
+  </div>
+</section>
+
+<!-- SECTION D: DEALER CONCERNS -->
+<section class="section" id="sec-concern">
+  <div class="section-header">
+    <div class="section-num">D</div>
+    <div class="section-title-group">
+      <div class="section-tag">Dealer Concerns & Response</div>
+      <div class="section-title">ความกังวลคู่ค้า และวิธีตอบ</div>
+      <div class="section-desc">สิ่งที่ตัวแทนจำหน่าย / Modern Trade จะถาม และแนวทางตอบที่มั่นใจ</div>
+    </div>
+  </div>
+
+  <div class="concern-card">
+    <div class="concern-q"><div class="concern-label q">❓ คู่ค้าถามว่า</div><div class="concern-text">"ราคาขึ้นแล้ว ของจะขายยากขึ้นไหม ลูกค้าจะหนีไปซื้อแบรนด์อื่นหรือเปล่า?"</div></div>
+    <div class="concern-a"><div class="concern-label a">✓ ตอบว่า</div><div class="concern-text">ราคาใหม่ของ WORKPRO ยังต่ำกว่า Stanley 20–30% แต่คุณภาพใกล้เคียงกัน ลูกค้าที่เคยซื้อแบบประหยัดจะถูก Upgrade ขึ้นมา ขณะที่กลุ่มลูกค้า Stanley จะมองว่า WORKPRO คือทางเลือกที่ฉลาด — เราไม่ได้แพงเกินตลาด เราแค่อยู่ในราคาที่เหมาะกับคุณค่าจริง</div></div>
+  </div>
+  <div class="concern-card">
+    <div class="concern-q"><div class="concern-label q">❓ คู่ค้าถามว่า</div><div class="concern-text">"แบรนด์มีแผนดึง Demand จริงหรือเปล่า หรือขึ้นราคาแล้วก็ทิ้งให้เราขายเอง?"</div></div>
+    <div class="concern-a"><div class="concern-label a">✓ ตอบว่า</div><div class="concern-text">เรามีแผนการตลาด 3 แนวทางพร้อมกัน — Offline Demo/Roadshow สร้างประสบการณ์ตรง, PC ประจำสาขา Flagship, และ Online Campaign สร้าง Pull Demand ผ่าน TikTok/YouTube/Marketplace เราจะดึง Traffic เข้าหน้าร้านของคู่ค้าเอง</div></div>
+  </div>
+  <div class="concern-card">
+    <div class="concern-q"><div class="concern-label q">❓ คู่ค้าถามว่า</div><div class="concern-text">"Sell-out จะช้าลงไหม เพราะราคาสูงขึ้น"</div></div>
+    <div class="concern-a"><div class="concern-label a">✓ ตอบว่า</div><div class="concern-text">ประสบการณ์จากแบรนด์ที่ Reposition สำเร็จ เช่น Bosch Professional แสดงว่า Sell-out อาจช้าลงช่วง 1–2 เดือนแรก แต่หลังจากนั้นจะ Recover เพราะ Margin สูงขึ้น คู่ค้าได้กำไรต่อหน่วยมากขึ้น และเราจะ Support ด้วยแคมเปญกระตุ้นต่อเนื่อง</div></div>
+  </div>
+  <div class="concern-card">
+    <div class="concern-q"><div class="concern-label q">❓ คู่ค้าถามว่า</div><div class="concern-text">"แตกต่างจาก Stanley ยังไง ลูกค้าจะไม่ซื้อ Stanley ดีกว่าไหม?"</div></div>
+    <div class="concern-a"><div class="concern-label a">✓ ตอบว่า</div><div class="concern-text">Stanley คือ Legacy Brand ราคา Premium เหมาะสำหรับลูกค้าที่ต้องการ Brand Status ส่วน WORKPRO คือ Performance Brand — คุณภาพใกล้เคียงกัน แต่ลูกค้าจ่ายน้อยกว่าและได้ของดีเหมือนกัน กลุ่มช่างมืออาชีพที่มองผลลัพธ์งานเป็นหลัก WORKPRO ตอบโจทย์ได้ดีกว่า</div></div>
+  </div>
+  <div class="concern-card">
+    <div class="concern-q"><div class="concern-label q">❓ คู่ค้าถามว่า</div><div class="concern-text">"ถ้าสต็อกแล้วขายไม่ออก แบรนด์จะรับผิดชอบยังไง?"</div></div>
+    <div class="concern-a"><div class="concern-label a">✓ ตอบว่า</div><div class="concern-text">เราจะเสนอโปรแกรม Sell-out Guarantee พิเศษสำหรับคู่ค้าที่ Join แผนนี้ รวมถึง Co-Marketing Fund, PC Support, และ Digital Campaign ที่กำหนด Traffic ไปหน้าร้านของคู่ค้าโดยตรง ความเสี่ยงในการสต็อกจะถูกแบกร่วมกัน</div></div>
+  </div>
+  <div class="concern-card">
+    <div class="concern-q"><div class="concern-label q">❓ คู่ค้าถามว่า</div><div class="concern-text">"แบรนด์จะทำ Online ขายตัดราคาหน้าร้านเราเองหรือเปล่า?"</div></div>
+    <div class="concern-a"><div class="concern-label a">✓ ตอบว่า</div><div class="concern-text">เราจะดูแล Price Parity อย่างเคร่งครัด ราคา Online จะ Align กับ MAP (Minimum Advertised Price) และ Marketplace ของเราจะทำหน้าที่สร้าง Awareness มากกว่า Direct Sell เราต้องการให้ Online ช่วยดึงลูกค้าเข้าร้านของคู่ค้า ไม่ใช่แข่งกัน</div></div>
+  </div>
+</section>
+
+<!-- SECTION E1: OFFLINE MARKETING -->
+<section class="section" id="sec-offline">
+  <div class="section-header">
+    <div class="section-num">E1</div>
+    <div class="section-title-group">
+      <div class="section-tag">Marketing Pillar 1</div>
+      <div class="section-title">Offline Marketing</div>
+      <div class="section-desc">สร้างประสบการณ์จริง พิสูจน์คุณภาพด้วยมือและตา ไม่ใช่แค่คำพูด</div>
+    </div>
+  </div>
+
+  <div style="background:rgba(255,107,0,0.05);border:1px solid rgba(255,107,0,0.15);border-radius:4px;padding:16px 20px;margin-bottom:24px;">
+    <div style="font-size:14px;color:var(--text-primary);font-weight:600;">เป้าหมาย Offline:</div>
+    <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">ให้ลูกค้าได้ "สัมผัสความต่าง" โดยตรง เพราะสินค้าเครื่องมือช่างตัดสินใจซื้อจากการจับ-ทดลอง-เปรียบเทียบ มากกว่าการโฆษณา</div>
+  </div>
+
+  <div class="activity-block">
+    <div class="activity-header">
+      <div class="activity-num">01</div>
+      <div><div class="activity-title">WORKPRO Demo Zone — ในสาขา Flagship</div><div class="activity-sub">In-store Experience · Priority: HIGH</div></div>
+    </div>
+    <div class="activity-grid">
+      <div class="activity-field"><div class="activity-field-label">กลยุทธ์</div><div class="activity-field-text">ติดตั้ง Demo Station ถาวรใน Thaiwatsadu / Dohome สาขา Top Volume ให้ลูกค้าทดสอบแรงตัด, แรงขัน, น้ำหนักของ และ Grip ได้จริงเทียบกับ Stanley</div></div>
+      <div class="activity-field"><div class="activity-field-label">รายละเอียด</div><div class="activity-field-text">Demo Board แสดงการตัดลวด, แบบทดสอบ Torque ของไขควง, Display ที่โชว์วัสดุ Cross-Section ให้เห็นความแตกต่างของวัสดุ</div></div>
+      <div class="activity-field"><div class="activity-field-label">ผลลัพธ์ที่คาดหวัง</div><div class="activity-field-text">Conversion Rate จาก Touch ไป Buy สูงขึ้น 15–25% ลูกค้าพูดถึงความต่างด้วยตัวเอง</div></div>
+      <div class="activity-field"><div class="activity-field-label">KPI</div><div class="activity-field-text">Conversion at Demo Zones, Avg Basket Size ในสาขาที่มี Demo</div></div>
+    </div>
+    <div class="tag-list"><span class="tag">Modern Trade</span><span class="tag">In-store</span><span class="tag">Demo</span><span class="tag">Thaiwatsadu</span></div>
+  </div>
+
+  <div class="activity-block">
+    <div class="activity-header">
+      <div class="activity-num">02</div>
+      <div><div class="activity-title">WORKPRO Quality Roadshow</div><div class="activity-sub">Roadshow / Exhibition · Priority: HIGH</div></div>
+    </div>
+    <div class="activity-grid">
+      <div class="activity-field"><div class="activity-field-label">กลยุทธ์</div><div class="activity-field-text">Roadshow เคลื่อนที่ไปยังหน้าสาขาคู่ค้าสำคัญ 5–8 สาขาต่อเดือน โดยนำทีม Demo จริงมาแสดงสด ทดสอบกับคู่แข่งต่อหน้า</div></div>
+      <div class="activity-field"><div class="activity-field-label">รายละเอียด</div><div class="activity-field-text">Booth เคลื่อนที่, ทีม Demo 2–3 คน, ชุดเปรียบเทียบ WORKPRO vs แบรนด์อื่น (แบบ Fair Test), ของรางวัลสำหรับผู้ร่วมทดสอบ</div></div>
+      <div class="activity-field"><div class="activity-field-label">ผลลัพธ์ที่คาดหวัง</div><div class="activity-field-text">สร้าง Brand Awareness ในพื้นที่, กระตุ้น Impulse Purchase, สร้างคอนเทนต์ UGC จากคนที่มาร่วม</div></div>
+      <div class="activity-field"><div class="activity-field-label">KPI</div><div class="activity-field-text">จำนวนผู้ทดลอง, ยอดขายในวัน Roadshow, คลิปที่ถ่าย + Share ออก</div></div>
+    </div>
+    <div class="tag-list"><span class="tag">Roadshow</span><span class="tag">Dealer</span><span class="tag">Brand Activation</span></div>
+  </div>
+
+  <div class="activity-block">
+    <div class="activity-header">
+      <div class="activity-num">03</div>
+      <div><div class="activity-title">Joint Campaign กับ Modern Trade — WORKPRO Month</div><div class="activity-sub">Trade Campaign · Priority: HIGH</div></div>
+    </div>
+    <div class="activity-grid">
+      <div class="activity-field"><div class="activity-field-label">กลยุทธ์</div><div class="activity-field-text">ร่วมมือกับ Thaiwatsadu / Dohome จัด WORKPRO Feature Month พร้อม Endcap Display, ป้ายราคาพร้อม Quality Badge, Leaflet เปรียบเทียบแบรนด์ที่สื่อสาร Value</div></div>
+      <div class="activity-field"><div class="activity-field-label">รายละเอียด</div><div class="activity-field-text">Co-invest ค่า Endcap, ทำ POSM ใหม่ที่ Highlight "ใกล้เคียง Stanley แต่ราคาคุ้มกว่า", แจก QR สแกนดู Test Results, จัด Bundle Offer พิเศษในช่วง Campaign</div></div>
+      <div class="activity-field"><div class="activity-field-label">ผลลัพธ์ที่คาดหวัง</div><div class="activity-field-text">ยอดขายเพิ่ม 20–35% ใน Campaign Period, ความสัมพันธ์แน่นแฟ้นกับ Modern Trade</div></div>
+      <div class="activity-field"><div class="activity-field-label">KPI</div><div class="activity-field-text">Sell-out ต่อ SKU, Share of Shelf, Campaign ROI</div></div>
+    </div>
+    <div class="tag-list"><span class="tag">Joint Campaign</span><span class="tag">Thaiwatsadu</span><span class="tag">Trade Marketing</span><span class="tag">Endcap</span></div>
+  </div>
+
+  <div class="activity-block">
+    <div class="activity-header">
+      <div class="activity-num">04</div>
+      <div><div class="activity-title">WORKPRO Craftsman Workshop</div><div class="activity-sub">Community Event · Priority: MEDIUM</div></div>
+    </div>
+    <div class="activity-grid">
+      <div class="activity-field"><div class="activity-field-label">กลยุทธ์</div><div class="activity-field-text">จัด Workshop "ช่างมือใหม่ต้องรู้" ทุก 2 เดือน ร่วมกับสาขาคู่ค้า ให้ผู้เข้าร่วมได้ใช้เครื่องมือจริง ฟรี สร้าง Brand Love และ Data</div></div>
+      <div class="activity-field"><div class="activity-field-label">รายละเอียด</div><div class="activity-field-text">จำกัด 20–30 คนต่อรอบ, มี Expert ช่างมาสอน, ใช้เครื่องมือ WORKPRO เท่านั้น, ผู้เข้าร่วมได้รับ Discount Code ซื้อสินค้า</div></div>
+      <div class="activity-field"><div class="activity-field-label">ผลลัพธ์ที่คาดหวัง</div><div class="activity-field-text">สร้างกลุ่ม Brand Advocate, ได้ UGC Content, ได้ฐานข้อมูลลูกค้าโดยตรง</div></div>
+      <div class="activity-field"><div class="activity-field-label">KPI</div><div class="activity-field-text">จำนวนผู้เข้าร่วม, Post-workshop Conversion, Social Mentions</div></div>
+    </div>
+    <div class="tag-list"><span class="tag">Workshop</span><span class="tag">Community</span><span class="tag">Brand Love</span></div>
+  </div>
+</section>
+
+<!-- SECTION E2: PG/PC STRATEGY -->
+<section class="section" id="sec-pc">
+  <div class="section-header">
+    <div class="section-num">E2</div>
+    <div class="section-title-group">
+      <div class="section-tag">Marketing Pillar 2</div>
+      <div class="section-title">PG / PC Strategy</div>
+      <div class="section-desc">พนักงานขายหน้าร้านคือ "Brand Ambassador" คนสำคัญที่สุดในการ Reposition</div>
+    </div>
+  </div>
+
+  <div style="background:rgba(255,107,0,0.05);border:1px solid rgba(255,107,0,0.15);border-radius:4px;padding:16px 20px;margin-bottom:24px;">
+    <div style="font-size:14px;color:var(--text-primary);font-weight:600;">หลักคิดสำคัญ:</div>
+    <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">PC ต้องไม่ขาย "ราคา" — แต่ต้องขาย "คุณค่าและผลลัพธ์" ถ้า PC ยังใช้ราคาเป็นตัวขาย การ Reposition จะล้มเหลว</div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px;">
+    <div class="activity-block" style="margin-bottom:0;">
+      <div class="activity-title" style="margin-bottom:10px;">📍 สาขาที่ควรวาง PC</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--orange);">›</span><strong style="color:var(--text-primary);">Priority 1:</strong> Thaiwatsadu / Dohome สาขา Top 10 Volume</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--orange);">›</span><strong style="color:var(--text-primary);">Priority 2:</strong> Dealer อิสระขนาดใหญ่ที่ขายเครื่องมือช่างเป็น Core</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--orange);">›</span><strong style="color:var(--text-primary);">Priority 3:</strong> สาขาในจังหวัดที่มีกลุ่มผู้รับเหมา / อุตสาหกรรมหนาแน่น</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--orange);">›</span>PC 1 คนต่อ 1 สาขา วันจันทร์–เสาร์ ช่วง Peak Hour (10:00–19:00)</li>
+      </ul>
+    </div>
+    <div class="activity-block" style="margin-bottom:0;">
+      <div class="activity-title" style="margin-bottom:10px;">🎓 การ Training PC</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--orange);">›</span>Training ก่อนประจำสาขา 2 วัน: Product Knowledge, Demo Skill, Sales Script</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--orange);">›</span>Monthly Refresh ผ่าน Line Group + Video สั้น 5 นาที</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--orange);">›</span>Roleplay การรับมือ "แพงกว่าเดิม" และ "Stanley ดีกว่าไหม"</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:var(--orange);">›</span>PC ต้องผ่าน Certification Test ก่อนประจำสาขาได้</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Key Selling Script -->
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:24px;margin-bottom:16px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;">Key Selling Message ที่ PC ต้องพูด</div>
+    <div class="grid-2">
+      <div>
+        <div style="font-size:12px;color:#e57373;margin-bottom:10px;font-weight:600;">✗ อย่าพูดแบบนี้</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#e57373;">›</span>"ราคานี้ถูกมากเลย"</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#e57373;">›</span>"เราไม่ได้แพงเท่า Stanley หรอก"</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#e57373;">›</span>"ลองก่อนถ้าไม่ดีค่อยคืน"</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#e57373;">›</span>"ผมก็ไม่แน่ใจ ลองดูก่อนแล้วกัน"</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:12px;color:#81c784;margin-bottom:10px;font-weight:600;">✓ พูดแบบนี้แทน</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#81c784;">›</span>"ลองจับเปรียบกับ Stanley สิครับ น้ำหนักใกล้เคียงกันมาก แต่ราคาต่างกัน 200 บาท"</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#81c784;">›</span>"วัสดุ CrV เหมือนกันเลย — ดูที่นี่เลยครับ"</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#81c784;">›</span>"ช่างหลายคนที่ใช้บอกว่าทำงานได้ไม่ต่างกัน แต่ประหยัดไปหลายร้อย"</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#81c784;">›</span>"ลองตัดตรงนี้ดูได้เลยครับ" (Demo สด)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">🎁 Incentive Structure</div>
+      <div class="card-body">Base Salary + Commission per unit ขาย + Bonus ถ้า Achieve Monthly Target + พิเศษสำหรับ SKU Premium ใหม่ที่ Margin สูง</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🧰 Demo Kit ที่ PC ต้องมี</div>
+      <div class="card-body">ชุด WORKPRO vs คู่แข่ง 1 ชิ้นต่อ Category, วัสดุทดสอบ (ลวด, น็อต, สกรู), QR Code วีดีโอทดสอบจาก Lab, Brochure Comparison แบบ 1 หน้า</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 KPI ของ PC</div>
+      <div class="card-body">ยอดขาย Units/วัน, Attach Rate (ขาย Bundle), Conversion จาก Touch to Buy, Customer Feedback Score, Demo Count/วัน</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION E3: ONLINE MARKETING -->
+<section class="section" id="sec-online">
+  <div class="section-header">
+    <div class="section-num">E3</div>
+    <div class="section-title-group">
+      <div class="section-tag">Marketing Pillar 3</div>
+      <div class="section-title">Online Marketing</div>
+      <div class="section-desc">สร้าง Digital Pull Demand ที่พิสูจน์คุณภาพและดึงลูกค้าเข้าสู่ร้านค้าคู่ค้า</div>
+    </div>
+  </div>
+
+  <div class="activity-block">
+    <div class="activity-header">
+      <div class="activity-num">01</div>
+      <div><div class="activity-title">Proof-of-Quality Content Series</div><div class="activity-sub">TikTok / YouTube / Facebook · Priority: CRITICAL</div></div>
+    </div>
+    <div class="activity-grid">
+      <div class="activity-field"><div class="activity-field-label">กลยุทธ์</div><div class="activity-field-text">ผลิต Video Series ที่ทดสอบ WORKPRO เทียบ Stanley แบบ Fair Test สด ๆ ให้คนดูสรุปเองว่าต่างกันแค่ไหน — ไม่ใช่โฆษณา แต่เป็นการพิสูจน์</div></div>
+      <div class="activity-field"><div class="activity-field-label">รูปแบบ Content</div><div class="activity-field-text">Torture Test (ทดสอบแรงสูงสุด), Side-by-Side Demo, Long-term Use Review โดยช่างจริง, "ทำไมผมเปลี่ยนมาใช้ WORKPRO"</div></div>
+      <div class="activity-field"><div class="activity-field-label">ช่องทาง</div><div class="activity-field-text">TikTok (Short-form), YouTube (Long-form Test), Facebook Video, Repost เป็น Story/Reels</div></div>
+      <div class="activity-field"><div class="activity-field-label">KPI</div><div class="activity-field-text">View, Watch Time, Share, Comment (Sentiment), Profile Visit → Click to Buy</div></div>
+    </div>
+    <div class="tag-list"><span class="tag">TikTok</span><span class="tag">YouTube</span><span class="tag">Proof Content</span><span class="tag">Brand Repositioning</span></div>
+  </div>
+
+  <div class="activity-block">
+    <div class="activity-header">
+      <div class="activity-num">02</div>
+      <div><div class="activity-title">KOL / Creator Strategy — สายช่างมืออาชีพ</div><div class="activity-sub">Influencer Marketing · Priority: HIGH</div></div>
+    </div>
+    <div class="activity-grid">
+      <div class="activity-field"><div class="activity-field-label">กลยุทธ์</div><div class="activity-field-text">ไม่ใช้ KOL แค่โปรโมต — ให้ KOL ใช้จริงในงานจริง แล้วรีวิวตามประสบการณ์จริง ความน่าเชื่อถือมาจาก Authentic Use Case</div></div>
+      <div class="activity-field"><div class="activity-field-label">ประเภท KOL ที่ต้องการ</div><div class="activity-field-text">Tier 1: ช่างมืออาชีพ / ผู้รับเหมา Follower 50k+, Tier 2: DIY Creator 10k–50k, Tier 3: Micro ช่างท้องถิ่น 1k–10k ที่ Trust สูง</div></div>
+      <div class="activity-field"><div class="activity-field-label">เงื่อนไขสำคัญ</div><div class="activity-field-text">ต้องพูดถึงคุณภาพและ Value for Money ไม่ใช่แค่ Unbox, ต้องใช้จริงในงานจริงอย่างน้อย 1 อาทิตย์ก่อน Review</div></div>
+      <div class="activity-field"><div class="activity-field-label">KPI</div><div class="activity-field-text">EMV (Earned Media Value), Referral Traffic, Sentiment Score, Conversion from KOL Content</div></div>
+    </div>
+    <div class="tag-list"><span class="tag">KOL</span><span class="tag">Authentic Review</span><span class="tag">ช่างมืออาชีพ</span></div>
+  </div>
+
+  <div class="activity-block">
+    <div class="activity-header">
+      <div class="activity-num">03</div>
+      <div><div class="activity-title">Marketplace Optimization — Shopee / Lazada</div><div class="activity-sub">E-Commerce · Priority: HIGH</div></div>
+    </div>
+    <div class="activity-grid">
+      <div class="activity-field"><div class="activity-field-label">กลยุทธ์</div><div class="activity-field-text">ปรับ PDP (Product Detail Page) ใหม่ให้สื่อสาร Premium Positioning — ไม่ใช่แค่สเปค แต่ต้องบอก "ทำไมถึงดีกว่า" ด้วยภาพ Infographic และ Video สั้น</div></div>
+      <div class="activity-field"><div class="activity-field-label">สิ่งที่ต้องทำ</div><div class="activity-field-text">A+ Content (Brand Story + Comparison Chart), Video Demo ในหน้า PDP, Quality Badge (รับรองมาตรฐาน), รีวิวจริงจากช่าง, Bundle Pack ที่ Margin ดีกว่า</div></div>
+      <div class="activity-field"><div class="activity-field-label">ผลลัพธ์ที่คาดหวัง</div><div class="activity-field-text">Conversion Rate PDP เพิ่ม 15–20%, Average Order Value สูงขึ้น, Search Ranking ดีขึ้น</div></div>
+      <div class="activity-field"><div class="activity-field-label">KPI</div><div class="activity-field-text">PDP Conversion, AVG Order Value, Rating Score, Search Impression</div></div>
+    </div>
+    <div class="tag-list"><span class="tag">Shopee</span><span class="tag">Lazada</span><span class="tag">A+ Content</span><span class="tag">SEO</span></div>
+  </div>
+
+  <div class="activity-block">
+    <div class="activity-header">
+      <div class="activity-num">04</div>
+      <div><div class="activity-title">Online-to-Offline (O2O) Campaign</div><div class="activity-sub">O2O Integration · Priority: MEDIUM</div></div>
+    </div>
+    <div class="activity-grid">
+      <div class="activity-field"><div class="activity-field-label">กลยุทธ์</div><div class="activity-field-text">ใช้ Online เป็น Awareness Tool แล้วปิด Sale ที่ร้านคู่ค้า โดยให้ Digital Ad นำไปยัง "หาที่ซื้อใกล้บ้าน" หรือ Coupon ใช้ได้เฉพาะหน้าร้าน</div></div>
+      <div class="activity-field"><div class="activity-field-label">รูปแบบ</div><div class="activity-field-text">Facebook/TikTok Ad → Landing Page "ลองสินค้าจริงที่สาขาใกล้คุณ" → Map + Special In-store Offer, QR Code รับ Voucher ใช้ที่ Thaiwatsadu</div></div>
+      <div class="activity-field"><div class="activity-field-label">ผลลัพธ์ที่คาดหวัง</div><div class="activity-field-text">Traffic เข้าหน้าร้านคู่ค้าเพิ่มขึ้น ทำให้คู่ค้าเห็นว่า Online Campaign ช่วยยอดขายหน้าร้านจริง</div></div>
+      <div class="activity-field"><div class="activity-field-label">KPI</div><div class="activity-field-text">Coupon Redemption Rate, Store Visit จาก Campaign, Dealer Feedback</div></div>
+    </div>
+    <div class="tag-list"><span class="tag">O2O</span><span class="tag">Facebook Ads</span><span class="tag">TikTok Ads</span><span class="tag">In-store Coupon</span></div>
+  </div>
+</section>
+
+<!-- SECTION F: TIMELINE -->
+<section class="section" id="sec-timeline">
+  <div class="section-header">
+    <div class="section-num">F</div>
+    <div class="section-title-group">
+      <div class="section-tag">Rollout Plan</div>
+      <div class="section-title">6–12 Month Timeline</div>
+      <div class="section-desc">แผนระยะสั้น (เดือน 1–3) และระยะกลาง (เดือน 4–12)</div>
+    </div>
+  </div>
+
+  <table class="timeline-table" style="margin-bottom:20px;">
+    <thead>
+      <tr>
+        <th style="width:160px;">Phase</th>
+        <th>Offline</th>
+        <th>PC / PG</th>
+        <th>Online</th>
+        <th style="width:140px;">KPI ที่โฟกัส</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <span class="timeline-phase">เดือน 1–3</span>
+          <span class="timeline-phase-sub">Foundation & Launch</span>
+        </td>
+        <td>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>ติดตั้ง Demo Zone ใน 5 สาขา Flagship</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>เปิดตัว New POSM ทุกจุด (ป้าย, Shelf Talker, Banner)</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Dealer Briefing — นำเสนอแผนต่อคู่ค้าหลัก</div></div>
+        </td>
+        <td>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Recruit + Train PC ชุดแรก 15–20 คน</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>ทดสอบ Sales Script จริงในสาขา</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Set KPI Dashboard รายสาขา</div></div>
+        </td>
+        <td>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Launch Proof-of-Quality Video Series 6–8 คลิป</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>ปรับ PDP Shopee/Lazada ทุก SKU หลัก</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Onboard KOL Tier 1 จำนวน 3–5 คน</div></div>
+        </td>
+        <td>
+          <span class="pos-badge badge-orange" style="display:block;margin-bottom:4px;">Brand Awareness ↑</span>
+          <span class="pos-badge badge-blue" style="display:block;margin-bottom:4px;">Dealer Buy-in</span>
+          <span class="pos-badge badge-yellow" style="display:block;">PDP Conversion</span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <span class="timeline-phase">เดือน 4–6</span>
+          <span class="timeline-phase-sub">Scale & Validate</span>
+        </td>
+        <td>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Roadshow 5–8 สาขา/เดือน เริ่ม Roll out</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Launch Joint Campaign ร่วม Thaiwatsadu "WORKPRO Month"</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Workshop ครั้งแรก ในสาขา Flagship 2 แห่ง</div></div>
+        </td>
+        <td>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>ขยาย PC ไปสาขา Priority 2</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Monthly Review: เก็บ Feedback และปรับ Script</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Contest PC ยอดขายสูงสุด รายเดือน</div></div>
+        </td>
+        <td>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Paid Amplification (Spark Ads) ใน TikTok / Facebook</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Launch O2O Coupon Campaign ร่วมคู่ค้า</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Activate KOL Tier 2 (DIY Creator) 10–15 คน</div></div>
+        </td>
+        <td>
+          <span class="pos-badge badge-green" style="display:block;margin-bottom:4px;">Sell-out ↑ 20%</span>
+          <span class="pos-badge badge-orange" style="display:block;margin-bottom:4px;">Brand Perception ↑</span>
+          <span class="pos-badge badge-blue" style="display:block;">O2O Traffic ↑</span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <span class="timeline-phase">เดือน 7–12</span>
+          <span class="timeline-phase-sub">Sustain & Grow</span>
+        </td>
+        <td>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>ขยาย Demo Zone ไป 20+ สาขา</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Annual Dealer Conference — แสดงผลลัพธ์ + Plan ปีหน้า</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Mega Campaign ร่วม Modern Trade ช่วง Year-End</div></div>
+        </td>
+        <td>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>ปรับ Incentive ตาม Data Sell-out จริง</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>PC กลายเป็น "Product Expert" ผู้มี Certification</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>ทำ PC Alumni Network สำหรับ Retention</div></div>
+        </td>
+        <td>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>Launch Brand Campaign เต็มรูปแบบ: "WORKPRO — ของจริงสำหรับช่างจริง"</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>UGC Campaign: ให้ลูกค้าแชร์ผลงานที่ใช้ WORKPRO</div></div>
+          <div class="tl-item"><div class="tl-item-dot"></div><div>ประเมิน Brand Awareness / NPS Survey เทียบก่อน Reposition</div></div>
+        </td>
+        <td>
+          <span class="pos-badge badge-green" style="display:block;margin-bottom:4px;">Revenue ↑ 25–35%</span>
+          <span class="pos-badge badge-orange" style="display:block;margin-bottom:4px;">Margin ↑ 5–8%</span>
+          <span class="pos-badge badge-blue" style="display:block;">Brand Equity ↑</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SECTION G: KPI FRAMEWORK -->
+<section class="section" id="sec-kpi">
+  <div class="section-header">
+    <div class="section-num">G</div>
+    <div class="section-title-group">
+      <div class="section-tag">KPI Framework</div>
+      <div class="section-title">ตัววัดผลที่สำคัญ</div>
+      <div class="section-desc">วัดทั้งฝั่ง Brand, Sell-out, และ Channel Performance พร้อมกัน</div>
+    </div>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:16px;">
+    <div class="kpi-row" style="opacity:1;transform:none;">
+      <div class="kpi-cell head cat">Category</div>
+      <div class="kpi-cell head">KPI</div>
+      <div class="kpi-cell head">เป้า 3 เดือน</div>
+      <div class="kpi-cell head">เป้า 12 เดือน</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-cell cat">Brand Awareness</div>
+      <div class="kpi-cell">Unaided Brand Recall ในกลุ่มช่าง</div>
+      <div class="kpi-cell">+5%</div>
+      <div class="kpi-cell">+20%</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-cell cat">Brand Perception</div>
+      <div class="kpi-cell">% คนที่รับรู้ว่า WORKPRO = คุณภาพสูง</div>
+      <div class="kpi-cell">+10%</div>
+      <div class="kpi-cell">+35%</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-cell cat">Sell-out</div>
+      <div class="kpi-cell">ยอดขาย Units ต่อเดือน (Same Store)</div>
+      <div class="kpi-cell">ทรงตัว ±5%</div>
+      <div class="kpi-cell">+15–25%</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-cell cat">Revenue</div>
+      <div class="kpi-cell">Revenue per Unit เฉลี่ย</div>
+      <div class="kpi-cell">+12–15%</div>
+      <div class="kpi-cell">+20–25%</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-cell cat">Gross Margin</div>
+      <div class="kpi-cell">Gross Margin % per SKU</div>
+      <div class="kpi-cell">+3–5%</div>
+      <div class="kpi-cell">+5–8%</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-cell cat">PC Performance</div>
+      <div class="kpi-cell">Units Sold per PC per Day</div>
+      <div class="kpi-cell">ตั้งค่า Baseline</div>
+      <div class="kpi-cell">+20% vs Baseline</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-cell cat">Digital</div>
+      <div class="kpi-cell">TikTok/YouTube Views ต่อเดือน</div>
+      <div class="kpi-cell">500k Views</div>
+      <div class="kpi-cell">2M+ Views/Month</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-cell cat">Marketplace</div>
+      <div class="kpi-cell">Shop Rating + PDP Conversion Rate</div>
+      <div class="kpi-cell">Rating ≥ 4.7</div>
+      <div class="kpi-cell">Conversion +20%</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-cell cat">Dealer Satisfaction</div>
+      <div class="kpi-cell">NPS Score จากคู่ค้า</div>
+      <div class="kpi-cell">ตั้งค่า Baseline</div>
+      <div class="kpi-cell">NPS ≥ 40</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION H: BUDGET -->
+<section class="section" id="sec-budget">
+  <div class="section-header">
+    <div class="section-num">H</div>
+    <div class="section-title-group">
+      <div class="section-tag">Budget Allocation</div>
+      <div class="section-title">สัดส่วนงบประมาณที่แนะนำ</div>
+      <div class="section-desc">การจัดสรรงบให้เหมาะกับบริบทแบรนด์เครื่องมือช่าง</div>
+    </div>
+  </div>
+
+  <div class="budget-bar-wrap">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;">สัดส่วนงบการตลาด (ปีแรก)</div>
+    <div class="budget-item" data-w="30" data-color="#FF6B00">
+      <div class="budget-label">PG / PC ประจำสาขา (Salary + Incentive)</div>
+      <div class="budget-bar-bg"><div class="budget-bar" style="background:var(--orange);"></div></div>
+      <div class="budget-pct">30%</div>
+    </div>
+    <div class="budget-item" data-w="25" data-color="#1e88e5">
+      <div class="budget-label">Online Marketing (Content + KOL + Paid Ads)</div>
+      <div class="budget-bar-bg"><div class="budget-bar" style="background:#1e88e5;"></div></div>
+      <div class="budget-pct">25%</div>
+    </div>
+    <div class="budget-item" data-w="20" data-color="#43a047">
+      <div class="budget-label">Trade Marketing (POSM + Demo Zone + Joint Campaign)</div>
+      <div class="budget-bar-bg"><div class="budget-bar" style="background:#43a047;"></div></div>
+      <div class="budget-pct">20%</div>
+    </div>
+    <div class="budget-item" data-w="12" data-color="#9c27b0">
+      <div class="budget-label">Roadshow + Event + Workshop</div>
+      <div class="budget-bar-bg"><div class="budget-bar" style="background:#9c27b0;"></div></div>
+      <div class="budget-pct">12%</div>
+    </div>
+    <div class="budget-item" data-w="8" data-color="#f5c518">
+      <div class="budget-label">Research + Consumer Insight + Survey</div>
+      <div class="budget-bar-bg"><div class="budget-bar" style="background:#f5c518;"></div></div>
+      <div class="budget-pct">8%</div>
+    </div>
+    <div class="budget-item" data-w="5" data-color="#555">
+      <div class="budget-label">Reserve / Emergency Campaign Fund</div>
+      <div class="budget-bar-bg"><div class="budget-bar" style="background:#555;"></div></div>
+      <div class="budget-pct">5%</div>
+    </div>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:22px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;">เหตุผลที่ PC/PG ใช้งบสูงสุด</div>
+    <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;">สินค้าเครื่องมือช่างต้อง "รู้สึกได้" ก่อนตัดสินใจซื้อ — การมี PC คุณภาพสูงอยู่หน้าร้าน <strong style="color:var(--text-primary);">คือการลงทุนที่ ROI ชัดเจนที่สุด</strong> ในช่วง Reposition เพราะทุก Demo ที่ PC ทำหน้าร้านสามารถ Convert เป็น Sale ได้ทันที และช่วยเปลี่ยน Perception ของลูกค้าจาก "ของดีราคาถูก" เป็น "ของดีราคาคุ้มค่า" แบบ Real-time</div>
+  </div>
+</section>
+
+<!-- SECTION: SALES NARRATIVE -->
+<section class="section" id="sec-narrative">
+  <div class="section-header">
+    <div class="section-num">★</div>
+    <div class="section-title-group">
+      <div class="section-tag">Sales Narrative</div>
+      <div class="section-title">สคริปต์สำหรับนำเสนอคู่ค้า</div>
+      <div class="section-desc">ประโยคและแนวทางการพูดที่ใช้ได้จริงในการ Present ตัวแทนจำหน่าย</div>
+    </div>
+  </div>
+
+  <div class="narrative-card">
+    <div class="narrative-heading">เปิดการ Presentation — สร้าง Context</div>
+    <div class="narrative-script">
+      "ในช่วง 3 ปีที่ผ่านมา WORKPRO วางขายอยู่ในราคาที่ไม่ตรงกับคุณภาพจริงของสินค้าเรา เราขายราคาเดียวกับสินค้าระดับกลาง ทั้งที่วัสดุและมาตรฐานการผลิตของเราอยู่ระดับเดียวกับ Stanley วันนี้เราจะมาแก้ความผิดพลาดนี้ด้วยกัน และนำ WORKPRO ไปอยู่ในที่ที่มันควรอยู่ตั้งแต่แรก"
+    </div>
+    <div class="narrative-note">ใช้เพื่อ: เปิด Presentation สร้างความรู้สึก "ร่วมแก้ปัญหา" กับคู่ค้า</div>
+  </div>
+
+  <div class="narrative-card">
+    <div class="narrative-heading">ตอบคำถาม "ทำไมต้องขึ้นราคา?"</div>
+    <div class="narrative-script">
+      "ราคาปัจจุบันของ WORKPRO ไม่ได้สะท้อนคุณค่าจริงของสินค้า เมื่อลูกค้าเห็นราคาต่ำ เขาคาดหวังคุณภาพต่ำ แม้ว่าสินค้าจริงจะดีกว่านั้นมาก การปรับราคาครั้งนี้จึงไม่ใช่การขึ้นราคา แต่เป็นการตั้งราคาให้ถูกต้องครั้งแรก และเมื่อราคาตรงกับคุณภาพ ลูกค้าจะตัดสินใจซื้อบนพื้นฐานของคุณค่า ไม่ใช่บนพื้นฐานของความถูก"
+    </div>
+    <div class="narrative-note">ใช้เพื่อ: ตอบคำถาม "ทำไมต้องขึ้นราคา" ก่อนที่คู่ค้าจะถาม</div>
+  </div>
+
+  <div class="narrative-card">
+    <div class="narrative-heading">สร้างความมั่นใจว่าจะขายได้</div>
+    <div class="narrative-script">
+      "เราไม่ได้ขึ้นราคาแล้วทิ้งให้คุณขายเอง เราเตรียม PC ประจำสาขาที่ผ่านการ Training มา, เราจะ Run Online Campaign ดึง Traffic เข้าร้านคุณ, เราจะทำ Joint Campaign ร่วมกัน และเราจะวางงบ Co-marketing เพื่อสนับสนุนคู่ค้าที่เชื่อมั่นในแผนนี้ ความเสี่ยงในการสต็อกเพิ่ม เราจะแบกร่วมกัน"
+    </div>
+    <div class="narrative-note">ใช้เพื่อ: คลายความกังวลเรื่อง Sell-out Risk และสร้าง Partnership Feeling</div>
+  </div>
+
+  <div class="narrative-card">
+    <div class="narrative-heading">สร้างความเร่งด่วน — เหตุผลที่ต้อง Join ตอนนี้</div>
+    <div class="narrative-script">
+      "ช่อง Premium-Value ในตลาดเครื่องมือช่างยังว่างอยู่ คู่ค้าที่เข้ามาร่วมแผนนี้ตั้งแต่ต้นจะได้รับ Support Marketing เต็มรูปแบบ ทั้ง PC, Campaign Fund, และ Priority Display ในสาขา แต่ถ้าเราปล่อยให้ตำแหน่งนี้ว่างไว้ เป็นไปได้ว่าแบรนด์อื่นจะเข้ามาก่อน และตอนนั้นมันจะยากกว่าเดิมมากสำหรับทุกฝ่าย"
+    </div>
+    <div class="narrative-note">ใช้เพื่อ: สร้าง urgency ให้คู่ค้าตัดสินใจร่วมแผนตั้งแต่ต้น</div>
+  </div>
+
+  <div class="narrative-card">
+    <div class="narrative-heading">จบการนำเสนอ — Call to Action</div>
+    <div class="narrative-script">
+      "WORKPRO กำลังเดินหน้าแผนนี้แน่นอน คำถามคือคุณจะอยู่ฝ่ายไหน — อยู่กับแบรนด์ที่กำลัง Grow และ Invest ให้คู่ค้าได้ประโยชน์ร่วมกัน หรือสังเกตดูจากข้างนอก เราพร้อมทำข้อตกลงพิเศษสำหรับคู่ค้าที่ Commit ในวันนี้"
+    </div>
+    <div class="narrative-note">ใช้เพื่อ: ปิดการนำเสนอและเชิญให้คู่ค้าตัดสินใจทันที</div>
+  </div>
+
+  <!-- Final Summary -->
+  <div style="background:linear-gradient(135deg,#0f0700,#1a0d00);border:1px solid rgba(255,107,0,0.3);border-radius:6px;padding:40px;margin-top:24px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(255,107,0,0.08) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;color:var(--orange);margin-bottom:18px;">สิ่งที่คู่ค้าต้องเชื่อ 3 ข้อ</div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;gap:16px;align-items:center;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:4px;padding:14px 20px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--orange);line-height:1;min-width:32px;">1</div>
+        <div><div style="font-size:14px;color:var(--text-primary);font-weight:600;">WORKPRO มีคุณภาพจริงที่พิสูจน์ได้</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">ไม่ใช่แค่คำอ้าง แต่มี Demo, Test Result, และ Certification ยืนยัน</div></div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:4px;padding:14px 20px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--orange);line-height:1;min-width:32px;">2</div>
+        <div><div style="font-size:14px;color:var(--text-primary);font-weight:600;">ราคาใหม่ยังคุ้มค่ากว่าแบรนด์ชั้นนำ</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">ลูกค้าไม่ต้องจ่ายราคา Stanley เพื่อได้ของระดับ Stanley</div></div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:4px;padding:14px 20px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--orange);line-height:1;min-width:32px;">3</div>
+        <div><div style="font-size:14px;color:var(--text-primary);font-weight:600;">แบรนด์มีแผนตลาดจริงที่ช่วยขาย</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">PC, Online Campaign, Roadshow, Joint Campaign — ทุกอย่างพร้อมแล้ว</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end #main -->
+
+<script>
+  // Scroll indicator
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+    document.getElementById('scroll-bar').style.width = pct + '%';
+  });
+
+  // Intersection observer
+  const animEls = document.querySelectorAll('.card, .concern-card, .activity-block, .vp-card, .narrative-card, .kpi-row, [data-anim]');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const d = (e.target.dataset.delay || 0) * 70;
+        setTimeout(() => e.target.classList.add('visible'), d);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -30px 0px' });
+  animEls.forEach((el, i) => { el.dataset.delay = i % 4; obs.observe(el); });
+  setTimeout(() => animEls.forEach(el => el.classList.add('visible')), 2500);
+
+  // Budget bars
+  const budgetObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const bar = e.target.querySelector('.budget-bar');
+        const w = e.target.dataset.w;
+        if (bar && w) setTimeout(() => { bar.style.width = w + '%'; }, 300);
+        budgetObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0 });
+  document.querySelectorAll('.budget-item').forEach(el => budgetObs.observe(el));
+
+  // Nav active
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-item');
+  const navObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => {
+          l.classList.remove('active');
+          if (l.getAttribute('href') === '#' + e.target.id) l.classList.add('active');
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => navObs.observe(s));
+
+  // Sidebar toggle
+  function toggleSidebar() {
+    document.body.classList.toggle('sidebar-collapsed');
+    localStorage.setItem('sidebarCollapsed', document.body.classList.contains('sidebar-collapsed'));
+  }
+  if (localStorage.getItem('sidebarCollapsed') === 'true') document.body.classList.add('sidebar-collapsed');
+</script>
+</body>
+</html>
